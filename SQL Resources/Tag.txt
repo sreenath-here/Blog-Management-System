@@ -1,0 +1,22 @@
+
+INSERT INTO tags (id, name, created_at, updated_at) VALUES
+(1,  'Java',                   NOW(), NOW()),
+(2,  'Spring Boot',            NOW(), NOW()),
+(3,  'Backend Development',    NOW(), NOW()),
+(4,  'REST API',               NOW(), NOW()),
+(5,  'Database',               NOW(), NOW()),
+(6,  'MySQL',                  NOW(), NOW()),
+(7,  'Travel Tips',            NOW(), NOW()),
+(8,  'Food Recipes',           NOW(), NOW()),
+(9,  'Healthy Lifestyle',      NOW(), NOW()),
+(10, 'Fitness',                NOW(), NOW()),
+(11, 'Personal Finance',       NOW(), NOW()),
+(12, 'Investing',              NOW(), NOW()),
+(13, 'Movie Review',           NOW(), NOW()),
+(14, 'Music Review',           NOW(), NOW()),
+(15, 'Productivity',           NOW(), NOW()),
+(16, 'Career Advice',          NOW(), NOW()),
+(17, 'Startup',                NOW(), NOW()),
+(18, 'UI UX Design',           NOW(), NOW()),
+(19, 'Gaming',                 NOW(), NOW()),
+(20, 'Cricket',                NOW(), NOW());

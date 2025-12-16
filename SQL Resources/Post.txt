@@ -1,0 +1,104 @@
+
+INSERT INTO posts
+(id, author_id, title, excerpt, content, status, is_featured, hero_image_url,
+primary_category_id, published_at, created_at, updated_at)
+VALUES
+(1,  2, 'Getting Started with Spring Boot',
+'A simple guide to begin working with Spring Boot.',
+'Spring Boot makes it easy to create stand-alone applications...',
+'PUBLISHED', FALSE, 'https://example.com/img/spring1.jpg', 1, NOW(), NOW(), NOW()),
+ 
+(2,  3, 'Top 10 Java Interview Questions',
+'Most commonly asked Java interview questions with answers.',
+'In this post, we explore frequently asked questions...',
+'PUBLISHED', TRUE, 'https://example.com/img/java2.jpg', 1, NOW(), NOW(), NOW()),
+ 
+(3,  4, 'A Complete Travel Guide to Manali',
+'Everything you need to plan a trip to Manali.',
+'Manali is one of the most beautiful destinations...',
+'PUBLISHED', FALSE, 'https://example.com/img/travel1.jpg', 8, NOW(), NOW(), NOW()),
+ 
+(4,  5, '5 Easy Indian Recipes for Beginners',
+'These beginner-friendly recipes are delicious and simple.',
+'Cooking at home does not have to be complicated...',
+'PUBLISHED', FALSE, 'https://example.com/img/food1.jpg', 9, NOW(), NOW(), NOW()),
+ 
+(5,  6, 'How to Start Investing in 2025',
+'A beginner-friendly guide to investing this year.',
+'Investing early is one of the best financial decisions...',
+'PUBLISHED', TRUE, 'https://example.com/img/finance1.jpg', 11, NOW(), NOW(), NOW()),
+ 
+(6,  7, 'Daily Habits for a Healthy Lifestyle',
+'Small lifestyle habits that bring big improvements.',
+'Improving your lifestyle starts with small changes...',
+'PUBLISHED', FALSE, 'https://example.com/img/health1.jpg', 6, NOW(), NOW(), NOW()),
+ 
+(7,  8, 'Best Gaming Laptops Under 80k',
+'Top gaming laptops you can buy on a budget.',
+'Gaming laptops have become more affordable...',
+'PUBLISHED', FALSE, 'https://example.com/img/gaming1.jpg', 19, NOW(), NOW(), NOW()),
+ 
+(8,  9, 'The Ultimate Fitness Routine for Beginners',
+'A simple fitness plan for complete beginners.',
+'Starting your fitness journey may feel overwhelming...',
+'PUBLISHED', FALSE, 'https://example.com/img/fitness1.jpg', 10, NOW(), NOW(), NOW()),
+ 
+(9,  10, 'Movie Review: The Silent Hour',
+'A spoiler-free review of the thriller movie.',
+'The Silent Hour delivers a gripping narrative...',
+'PUBLISHED', FALSE, 'https://example.com/img/movie1.jpg', 16, NOW(), NOW(), NOW()),
+ 
+(10, 11, 'Top 5 Music Albums of the Year',
+'Here are the best music albums released this year.',
+'From soulful melodies to powerful beats...',
+'PUBLISHED', FALSE, 'https://example.com/img/music1.jpg', 18, NOW(), NOW(), NOW()),
+ 
+(11, 12, 'Study Tips for Scoring High in Exams',
+'Effective study techniques to boost your performance.',
+'Preparing for exams can be stressful...',
+'PUBLISHED', FALSE, 'https://example.com/img/edu1.jpg', 14, NOW(), NOW(), NOW()),
+ 
+(12, 13, 'How to Crack Your First Job Interview',
+'Simple techniques to perform better in interviews.',
+'Interviews can feel intimidating...',
+'PUBLISHED', FALSE, 'https://example.com/img/career1.jpg', 15, NOW(), NOW(), NOW()),
+ 
+(13, 14, 'IPL 2025: Full Team Analysis',
+'Deep analysis of IPL teams for the upcoming season.',
+'IPL 2025 brings exciting new talent...',
+'PUBLISHED', TRUE, 'https://example.com/img/cricket1.jpg', 20, NOW(), NOW(), NOW()),
+ 
+(14, 15, '10 Startup Mistakes to Avoid',
+'Mistakes new entrepreneurs must avoid.',
+'Running a startup is challenging and requires strategy...',
+'PUBLISHED', FALSE, 'https://example.com/img/startup1.jpg', 13, NOW(), NOW(), NOW()),
+ 
+(15, 16, 'Basics of Photography for Beginners',
+'Understanding light, angles, and camera settings.',
+'Photography is an art that blends creativity and technique...',
+'PUBLISHED', FALSE, 'https://example.com/img/photo1.jpg', 15, NOW(), NOW(), NOW()),
+ 
+(16, 17, 'Parenting Tips for Busy Parents',
+'Quick, practical tips for managing parenting duties.',
+'Parenting can be overwhelming, especially with busy schedules...',
+'PUBLISHED', FALSE, 'https://example.com/img/parent1.jpg', 6, NOW(), NOW(), NOW()),
+ 
+(17, 18, 'Tech News: Latest AI Innovations',
+'Recent advancements in artificial intelligence.',
+'AI continues to reshape industries across the world...',
+'PUBLISHED', TRUE, 'https://example.com/img/technews1.jpg', 1, NOW(), NOW(), NOW()),
+ 
+(18, 19, 'UI/UX Design Trends in 2025',
+'A look at upcoming UI/UX trends.',
+'Design trends are constantly evolving...',
+'PUBLISHED', FALSE, 'https://example.com/img/design1.jpg', 18, NOW(), NOW(), NOW()),
+ 
+(19, 20, 'Understanding DevOps Pipelines',
+'Easy explanation of CI/CD pipelines.',
+'DevOps pipelines help automate the software lifecycle...',
+'PUBLISHED', TRUE, 'https://example.com/img/devops1.jpg', 1, NOW(), NOW(), NOW()),
+ 
+(20,  1, 'Why Blogging Is Still Powerful in 2025',
+'Blogging remains one of the best ways to share content online.',
+'Even with social media growing rapidly, blogging continues to thrive...',
+'DRAFT', FALSE, 'https://example.com/img/blog1.jpg', 6, NULL, NOW(), NOW());

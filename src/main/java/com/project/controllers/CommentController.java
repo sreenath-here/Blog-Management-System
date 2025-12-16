@@ -1,0 +1,48 @@
+package com.project.controllers;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.project.dto.CommentDTO;
+import com.project.model.Comment;
+import com.project.service.CommentService;
+
+@RestController
+@RequestMapping("/comments")
+public class CommentController {
+	
+	@Autowired
+	public CommentService commentService;
+	@PostMapping
+	public ResponseEntity<Comment> createComment(@RequestBody CommentDTO comment){
+		return ResponseEntity.status(201).body(commentService.createComment(comment));
+	}
+	@GetMapping
+	public ResponseEntity<List<Comment>> getAllComment(){
+		return ResponseEntity.status(200).body(commentService.getAllComment());
+	}
+	@GetMapping("/{id}")
+	public ResponseEntity<Comment> getCommentById(@PathVariable Long id){
+		return ResponseEntity.status(200).body(commentService.getCommentById(id));
+	}
+	@PutMapping
+	public ResponseEntity<Comment> updateComment(@PathVariable Long id, @RequestBody CommentDTO comment){
+		return ResponseEntity.status(200).body(commentService.updateComment(id,comment));
+	}
+	@DeleteMapping
+	public ResponseEntity<Void> deleteComment(@PathVariable Long id){
+		commentService.deleteComment(id);
+		return ResponseEntity.status(204).build();
+	}
+	
+}
