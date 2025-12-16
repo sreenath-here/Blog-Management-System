@@ -30,6 +30,7 @@ public class Post {
 	private Category category;
 	
 	@OneToMany(mappedBy="post",cascade = CascadeType.ALL)
+	@com.fasterxml.jackson.annotation.JsonIgnore
 	private List<Comment> comments;
 	
 	@ManyToMany

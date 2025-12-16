@@ -4,6 +4,11 @@ import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.*;
 
+@com.fasterxml.jackson.annotation.JsonIdentityInfo(
+		  generator = com.fasterxml.jackson.annotation.ObjectIdGenerators.PropertyGenerator.class,
+		  property = "id"
+		)
+
 @Entity
 @Table(name = "comments")
 public class Comment {
@@ -18,7 +23,7 @@ public class Comment {
 	private Post post;
 	
 	@ManyToOne
-	@JoinColumn(name="user_is")
+	@JoinColumn(name="user_id")
 	private User user;
 	// Constructor
 	public Comment() {

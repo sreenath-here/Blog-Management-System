@@ -7,8 +7,8 @@ public class CommentDTO {
 	
 	private Long id;
 	private String content;
-	private Post post;
-	private User user;
+	private Long postId;
+	private Long userId;
 	public Long getId() {
 		return id;
 	}
@@ -21,17 +21,17 @@ public class CommentDTO {
 	public void setContent(String content) {
 		this.content = content;
 	}
-	public Post getPost() {
-		return post;
+	public Long getUserId() {
+		return userId;
 	}
-	public void setPost(Post post) {
-		this.post = post;
+	public void setUserId(Long userId) {
+		this.userId = userId;
 	}
-	public User getUser() {
-		return user;
+	public Long getPostId() {
+		return postId;
 	}
-	public void setUser(User user) {
-		this.user = user;
+	public void setPostId(Long postId) {
+		this.postId = postId;
 	}
 	
 	
