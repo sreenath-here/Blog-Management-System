@@ -1,8 +1,13 @@
 package com.project.model;
 
 import jakarta.persistence.*;
-import java.time.Instant;
 import java.util.*;
+
+
+@com.fasterxml.jackson.annotation.JsonIdentityInfo(
+  generator = com.fasterxml.jackson.annotation.ObjectIdGenerators.PropertyGenerator.class,
+  property = "id"
+)
 
 @Entity
 @Table(name = "posts")
@@ -34,13 +39,10 @@ public class Post {
 			inverseJoinColumns = @JoinColumn(name="tag_id")
 			)
 	private Set<Tag> tags;
-	
-
 	// Constructors
 	public Post() {
 
 	}
-
 
 	public Post(Long id, String title, String content, User user, Category category, List<Comment> comments,
 			Set<Tag> tags) {
@@ -58,28 +60,19 @@ public class Post {
 	public Long getId() {
 		return id;
 	}
-
-
 	public void setId(Long id) {
 		this.id = id;
 	}
 
-
 	public String getTitle() {
 		return title;
 	}
-
-
 	public void setTitle(String title) {
 		this.title = title;
 	}
-
-
 	public String getContent() {
 		return content;
 	}
-
-
 	public void setContent(String content) {
 		this.content = content;
 	}
@@ -88,13 +81,9 @@ public class Post {
 		return user;
 	}
 
-
 	public void setUser(User user) {
 		this.user = user;
 	}
-
-
-
 
 	public List<Comment> getComments() {
 		return comments;

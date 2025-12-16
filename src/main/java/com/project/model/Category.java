@@ -5,7 +5,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-
 @Entity
 @Table(name = "categories")
 public class Category {
@@ -16,7 +15,8 @@ public class Category {
 
 	private String name;
 
-	@OneToMany(mappedBy="category",cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "category", cascade = CascadeType.ALL)
+	@com.fasterxml.jackson.annotation.JsonIgnore
 	private List<Post> posts;
 
 //Constructors
@@ -24,36 +24,36 @@ public class Category {
 
 	}
 
-public Category(Long id, String name, List<Post> posts) {
-	super();
-	this.id = id;
-	this.name = name;
-	this.posts = posts;
-}
+	public Category(Long id, String name, List<Post> posts) {
+		super();
+		this.id = id;
+		this.name = name;
+		this.posts = posts;
+	}
+
 //getters and setters
-public Long getId() {
-	return id;
-}
+	public Long getId() {
+		return id;
+	}
 
-public void setId(Long id) {
-	this.id = id;
-}
+	public void setId(Long id) {
+		this.id = id;
+	}
 
-public String getName() {
-	return name;
-}
+	public String getName() {
+		return name;
+	}
 
-public void setName(String name) {
-	this.name = name;
-}
+	public void setName(String name) {
+		this.name = name;
+	}
 
-public List<Post> getPosts() {
-	return posts;
-}
+	public List<Post> getPosts() {
+		return posts;
+	}
 
-public void setPosts(List<Post> posts) {
-	this.posts = posts;
-}
-	
+	public void setPosts(List<Post> posts) {
+		this.posts = posts;
+	}
 
 }
