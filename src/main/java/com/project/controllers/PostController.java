@@ -17,6 +17,8 @@ import com.project.dto.PostDTO;
 import com.project.model.Post;
 import com.project.service.PostService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/posts")
 public class PostController {
@@ -25,7 +27,7 @@ public class PostController {
 	public PostService postService;
 	
 	@PostMapping
-	public ResponseEntity<Post> createPost(@RequestBody PostDTO post){
+	public ResponseEntity<Post> createPost(@Valid @RequestBody PostDTO post){
 		return ResponseEntity.status(201).body(postService.createPost(post));
 	}
 	
@@ -43,7 +45,7 @@ public class PostController {
 	public ResponseEntity<Post> UpdatePost(@PathVariable Long id,@RequestBody PostDTO post){
 		return ResponseEntity.status(200).body(postService.UpdatePost(id, post));
 	}
-	@DeleteMapping
+	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deletePost(Long id){
 		postService.deletePost(id);
 		return ResponseEntity.status(204).build();

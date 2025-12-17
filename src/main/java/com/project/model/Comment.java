@@ -1,8 +1,14 @@
 package com.project.model;
 
-import jakarta.persistence.*;
-import java.time.Instant;
-import java.util.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @com.fasterxml.jackson.annotation.JsonIdentityInfo(
 		  generator = com.fasterxml.jackson.annotation.ObjectIdGenerators.PropertyGenerator.class,
@@ -16,14 +22,16 @@ public class Comment {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-
+	@NotBlank
 	private String content;
+	@NotNull
 	@ManyToOne
 	@JoinColumn(name="post_id")
 	private Post post;
 	
 	@ManyToOne
 	@JoinColumn(name="user_id")
+	@NotNull
 	private User user;
 	// Constructor
 	public Comment() {

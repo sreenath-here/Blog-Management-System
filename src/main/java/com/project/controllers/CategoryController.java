@@ -17,6 +17,8 @@ import com.project.dto.CategoryDTO;
 import com.project.model.Category;
 import com.project.service.CategoryService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/Category")
 public class CategoryController {
@@ -24,7 +26,7 @@ public class CategoryController {
 	public CategoryService categoryService;
 	
 	@PostMapping
-	public ResponseEntity<Category> create(@RequestBody CategoryDTO category){
+	public ResponseEntity<Category> create(@Valid @RequestBody CategoryDTO category){
 		return ResponseEntity.status(201).body(categoryService.create(category));
 	}
 	@GetMapping
@@ -39,7 +41,7 @@ public class CategoryController {
 	public ResponseEntity<Category> updateCategory(@PathVariable Long id,@RequestBody CategoryDTO category){
 		return ResponseEntity.status(200).body(categoryService.updateCategory(id,category));
 	}
-	@DeleteMapping
+	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteCategory(@PathVariable Long id){
 		categoryService.deleteCategory(id);
 		return ResponseEntity.status(204).build();

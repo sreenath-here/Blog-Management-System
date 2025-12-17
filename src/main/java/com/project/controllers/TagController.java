@@ -17,6 +17,8 @@ import com.project.dto.TagDTO;
 import com.project.model.Tag;
 import com.project.service.TagService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/tags")
 public class TagController {
@@ -25,7 +27,7 @@ public class TagController {
 	public TagService tagService;
 	
 	@PostMapping
-	public ResponseEntity<Tag> createTag(@RequestBody TagDTO tags){
+	public ResponseEntity<Tag> createTag(@Valid @RequestBody TagDTO tags){
 		return ResponseEntity.status(201).body(tagService.createTag(tags));
 	}
 	@GetMapping
@@ -40,7 +42,7 @@ public class TagController {
 	public ResponseEntity<Tag> updateTag(@PathVariable Long id,@RequestBody TagDTO tags){
 		return ResponseEntity.status(200).body(tagService.updateTag(id, tags));
 	}
-	@DeleteMapping
+	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteTag(@RequestBody Long id){
 		tagService.deleteTag(id);
 		return ResponseEntity.status(204).build();

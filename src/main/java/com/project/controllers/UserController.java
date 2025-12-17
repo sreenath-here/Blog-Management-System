@@ -18,6 +18,8 @@ import com.project.dto.UserDTO;
 import com.project.model.User;
 import com.project.service.UserService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/users")
 public class UserController {
@@ -26,7 +28,7 @@ public class UserController {
 	public UserService userService;
 	
 	@PostMapping
-	public ResponseEntity<User> createUser(@RequestBody UserDTO user){
+	public ResponseEntity<User> createUser(@Valid @RequestBody UserDTO user){
 		return ResponseEntity.status(201).body(userService.createUser(user));
 	}
 	@GetMapping
@@ -41,7 +43,7 @@ public class UserController {
 	public ResponseEntity<User>  updateUser(@RequestParam Long id,@RequestBody UserDTO user){
 		return ResponseEntity.status(200).body(userService.updateUser(id,user));
 	}
-	@DeleteMapping
+	@DeleteMapping("/{id}")
 	public ResponseEntity<Void>  deleteById(@PathVariable Long id){
 		userService.deleteById(id);
 		return ResponseEntity.status(204).build();

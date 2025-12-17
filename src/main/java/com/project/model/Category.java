@@ -1,9 +1,15 @@
 package com.project.model;
 
-import jakarta.persistence.*;
-import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "categories")
@@ -12,14 +18,14 @@ public class Category {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-
+	@NotBlank
 	private String name;
 
 	@OneToMany(mappedBy = "category", cascade = CascadeType.ALL)
 	@com.fasterxml.jackson.annotation.JsonIgnore
 	private List<Post> posts;
 
-//Constructors
+	// Constructors
 	public Category() {
 
 	}

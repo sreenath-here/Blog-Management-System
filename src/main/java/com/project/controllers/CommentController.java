@@ -17,6 +17,8 @@ import com.project.dto.CommentDTO;
 import com.project.model.Comment;
 import com.project.service.CommentService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/comments")
 public class CommentController {
@@ -24,7 +26,7 @@ public class CommentController {
 	@Autowired
 	public CommentService commentService;
 	@PostMapping
-	public ResponseEntity<Comment> createComment(@RequestBody CommentDTO comment){
+	public ResponseEntity<Comment> createComment(@Valid @RequestBody CommentDTO comment){
 		return ResponseEntity.status(201).body(commentService.createComment(comment));
 	}
 	@GetMapping
@@ -39,7 +41,7 @@ public class CommentController {
 	public ResponseEntity<Comment> updateComment(@PathVariable Long id, @RequestBody CommentDTO comment){
 		return ResponseEntity.status(200).body(commentService.updateComment(id,comment));
 	}
-	@DeleteMapping
+	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteComment(@PathVariable Long id){
 		commentService.deleteComment(id);
 		return ResponseEntity.status(204).build();
