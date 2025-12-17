@@ -17,7 +17,8 @@ public class PostDTO {
 	private Long userId;
 	private Long categoryId;
 	
-	private Set<Long> tagsId;
+	//Takes list of tags names from the user input while creating posts
+	private List<String> tags;
 
 	public String getTitle() {
 		return title;
@@ -50,11 +51,11 @@ public class PostDTO {
 	public void setCategoryId(Long categoryId) {
 		this.categoryId = categoryId;
 	}
-	public Set<Long> getTagsId() {
-		return tagsId;
+	public List<String> getTags() {
+		return tags;
 	}
-	public void setTagsId(Set<Long> tagsId) {
-		this.tagsId = tagsId;
+	public void setTags(List<String> tags) {
+		this.tags = tags;
 	}
 
 }

@@ -37,7 +37,7 @@ public class PostController {
 	}
 	
 	@GetMapping("/{id}")
-	public ResponseEntity<PostDTO> getPostById(@PathVariable Long id){
+	public ResponseEntity<Post> getPostById(@PathVariable Long id){
 		return ResponseEntity.status(200).body(postService.getPostById(id));
 	}
 	

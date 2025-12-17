@@ -1,5 +1,6 @@
 package com.project.service;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -42,7 +43,8 @@ public class PostService {
 		p.setUser(user);
 
 		// tags
-		Set<Tag> tags = tagRepository.findAllById(post.getTagsId()).stream().collect(Collectors.toSet());
+
+		Set<Tag> tags = toTags(post.getTags());
 		p.setTags(tags);
 
 		// Find Category
@@ -58,17 +60,12 @@ public class PostService {
 
 	}
 
-	public PostDTO getPostById(Long id) {
-		PostDTO p = new PostDTO();
+	public Post getPostById(Long id) {
 
 		Post post = postRepository.findById(id).orElse(null);
 
-		p.setPostId(post.getId());
-		p.setContent(post.getContent());
-		p.setTitle(post.getTitle());
-		p.setUserId(post.getUser().getId());
 
-		return p;
+		return post;
 	}
 
 	public Post UpdatePost(Long id, PostDTO post) {
@@ -80,7 +77,7 @@ public class PostService {
 		p.setUser(user);
 
 		// tags
-		Set<Tag> tags = tagRepository.findAllById(post.getTagsId()).stream().collect(Collectors.toSet());
+		Set<Tag> tags = toTags(post.getTags());
 		p.setTags(tags);
 
 		// Find Category
@@ -92,6 +89,29 @@ public class PostService {
 
 	public void deletePost(Long id) {
 		postRepository.deleteById(id);
+	}
+
+	/**
+	 * Map incoming tag names to Tag entities, creating them if they don't exist.
+	 */
+	private Set<Tag> toTags(List<String> tagNames) {
+		Set<Tag> result = new HashSet<>();
+		if (tagNames == null)
+			return result;
+
+		for (String raw : tagNames) {
+			if (raw == null)
+				continue;
+			String name = raw.trim();
+			if (name.isEmpty())
+				continue;
+
+			// case-insensitive lookup; normalize to lower-case if you prefer unique casing
+			Tag tag = tagRepository.findByNameIgnoreCase(name).orElse(new Tag(name));
+			Tag savedtag = tagRepository.save(tag);
+			result.add(savedtag);
+		}
+		return result;
 	}
 
 }
