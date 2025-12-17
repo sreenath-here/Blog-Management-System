@@ -1,82 +1,12 @@
-INSERT INTO users
-(id, email, username, display_name, password_hash, bio, avatar_url, is_active, created_at, updated_at)
-VALUES
-(1, 'admin@bloghub.com', 'admin', 'Site Administrator',
-'hash_admin_123', 'Admin of the Blog Management System.',
-'https://example.com/avatars/admin.png', TRUE, NOW(), NOW()),
+INSERT INTO users (username, email) VALUES
+('admin', 'admin@blog.com'),
+('john_doe', 'john@blog.com'),
+('priya', 'priya@blog.com'),
+('rahul', 'rahul@blog.com'),
+('anita', 'anita@blog.com'),
+('vikram', 'vikram@blog.com'),
+('sneha', 'sneha@blog.com'),
+('arjun', 'arjun@blog.com'),
+('kavya', 'kavya@blog.com'),
+('rohit', 'rohit@blog.com');
  
-(2, 'swathi.tech@bloghub.com', 'swathiTech', 'Swathi Tech',
-'hash_swathi_123', 'Writes tutorials on Java, Spring Boot and backend development.',
-'https://example.com/avatars/swathi.png', TRUE, NOW(), NOW()),
- 
-(3, 'arjun.codes@bloghub.com', 'arjunCodes', 'Arjun Kumar',
-'hash_arjun_123', 'Full-stack developer who loves clean code and open source.',
-'https://example.com/avatars/arjun.png', TRUE, NOW(), NOW()),
- 
-(4, 'meera.travels@bloghub.com', 'meeraTravels', 'Meera Sharma',
-'hash_meera_123', 'Travel blogger sharing detailed guides and itineraries.',
-'https://example.com/avatars/meera.png', TRUE, NOW(), NOW()),
- 
-(5, 'rahul.foodie@bloghub.com', 'rahulFoodie', 'Rahul Verma',
-'hash_rahul_123', 'Food blogger, restaurant reviewer and home-cook.',
-'https://example.com/avatars/rahul.png', TRUE, NOW(), NOW()),
- 
-(6, 'kiran.finance@bloghub.com', 'kiranFinance', 'Kiran Rao',
-'hash_kiran_123', 'Writes about personal finance, investing and savings tips.',
-'https://example.com/avatars/kiran.png', TRUE, NOW(), NOW()),
- 
-(7, 'sneha.lifestyle@bloghub.com', 'snehaLife', 'Sneha Reddy',
-'hash_sneha_123', 'Covers lifestyle, productivity and self-improvement topics.',
-'https://example.com/avatars/sneha.png', TRUE, NOW(), NOW()),
- 
-(8, 'vivek.gaming@bloghub.com', 'vivekGamer', 'Vivek Singh',
-'hash_vivek_123', 'Gaming enthusiast writing reviews and e-sports news.',
-'https://example.com/avatars/vivek.png', TRUE, NOW(), NOW()),
- 
-(9, 'nisha.health@bloghub.com', 'nishaHealth', 'Nisha Patel',
-'hash_nisha_123', 'Health and wellness blogger sharing fitness routines.',
-'https://example.com/avatars/nisha.png', TRUE, NOW(), NOW()),
- 
-(10, 'anil.movies@bloghub.com', 'anilMovies', 'Anil Rao',
-'hash_anil_123', 'Movie reviewer focusing on story, acting and direction.',
-'https://example.com/avatars/anil.png', TRUE, NOW(), NOW()),
- 
-(11, 'priya.music@bloghub.com', 'priyaMusic', 'Priya Iyer',
-'hash_priya_123', 'Writes about music, artists and album breakdowns.',
-'https://example.com/avatars/priya.png', TRUE, NOW(), NOW()),
- 
-(12, 'devi.education@bloghub.com', 'deviEdu', 'Devi Narayan',
-'hash_devi_123', 'Educational blogger covering study tips and learning hacks.',
-'https://example.com/avatars/devi.png', TRUE, NOW(), NOW()),
- 
-(13, 'sandeep.career@bloghub.com', 'sandeepCareer', 'Sandeep Nair',
-'hash_sandeep_123', 'Career coach sharing resume, interview and workplace tips.',
-'https://example.com/avatars/sandeep.png', TRUE, NOW(), NOW()),
- 
-(14, 'varun.sports@bloghub.com', 'varunSports', 'Varun Menon',
-'hash_varun_123', 'Sports analyst writing match previews and reviews.',
-'https://example.com/avatars/varun.png', TRUE, NOW(), NOW()),
- 
-(15, 'aisha.startup@bloghub.com', 'aishaStartup', 'Aisha Khan',
-'hash_aisha_123', 'Entrepreneur sharing startup lessons and growth strategies.',
-'https://example.com/avatars/aisha.png', TRUE, NOW(), NOW()),
- 
-(16, 'neeraj.photography@bloghub.com', 'neerajPhoto', 'Neeraj Gupta',
-'hash_neeraj_123', 'Photography lover who posts tips and photo stories.',
-'https://example.com/avatars/neeraj.png', TRUE, NOW(), NOW()),
- 
-(17, 'lakshmi.parenting@bloghub.com', 'lakshmiParent', 'Lakshmi Rao',
-'hash_lakshmi_123', 'Blogs about parenting, family and kids activities.',
-'https://example.com/avatars/lakshmi.png', TRUE, NOW(), NOW()),
- 
-(18, 'rohan.news@bloghub.com', 'rohanNews', 'Rohan Desai',
-'hash_rohan_123', 'Covers tech news, product launches and reviews.',
-'https://example.com/avatars/rohan.png', TRUE, NOW(), NOW()),
- 
-(19, 'shruti.design@bloghub.com', 'shrutiDesign', 'Shruti Jain',
-'hash_shruti_123', 'UI/UX designer sharing design tips and case studies.',
-'https://example.com/avatars/shruti.png', TRUE, NOW(), NOW()),
- 
-(20, 'manoj.devops@bloghub.com', 'manojDevOps', 'Manoj Kulkarni',
-'hash_manoj_123', 'DevOps engineer writing about CI/CD and cloud tooling.',
-'https://example.com/avatars/manoj.png', TRUE, NOW(), NOW());

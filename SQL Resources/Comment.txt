@@ -1,29 +1,12 @@
-INSERT INTO comments
-(id, post_id, author_id, parent_comment_id, content, status, created_at, updated_at)
-VALUES
-(1, 1, 1, NULL, 'Great article! The explanation about Spring Boot was very clear.', 'APPROVED', NOW(), NOW()),
-(2, 1, 2, 1, 'I agree! The examples really helped me understand it better.', 'APPROVED', NOW(), NOW()),
-(3, 1, 3, NULL, 'Could you also write about integrating JPA with MySQL?', 'PENDING', NOW(), NOW()),
+INSERT INTO comments (content, post_id, user_id) VALUES
+('Very informative post!', 1, 2),
+('Helped me understand the basics clearly.', 1, 3),
+('Good explanation on REST APIs.', 2, 4),
+('Hibernate vs JPA is now clear.', 3, 5),
+('PostgreSQL tips are really useful.', 4, 6),
+('Docker deployment explained well.', 5, 7),
+('Microservices concept is simplified nicely.', 6, 8),
+('AWS basics are easy to understand.', 7, 9),
+('Nice perspective on work-life balance.', 9, 1),
+('Travel recommendations are great!', 10, 2);
  
-(4, 2, 4, NULL, 'This travel guide is so helpful. Planning my Goa trip now!', 'APPROVED', NOW(), NOW()),
-(5, 2, 1, 4, 'Same here! The beach recommendations were perfect.', 'APPROVED', NOW(), NOW()),
-(6, 2, 5, 4, 'Can you share budget-friendly stay options?', 'PENDING', NOW(), NOW()),
- 
-(7, 3, 2, NULL, 'Loved the recipe! Tried it today and it tasted amazing.', 'APPROVED', NOW(), NOW()),
-(8, 3, 6, 7, 'Did you make any changes to the ingredients?', 'APPROVED', NOW(), NOW()),
-(9, 3, 2, 8, 'Nope, followed exactly as written. Works perfectly.', 'APPROVED', NOW(), NOW()),
- 
-(10, 4, 3, NULL, 'The financial tips are very practical. Thanks for sharing!', 'APPROVED', NOW(), NOW()),
-(11, 4, 1, 10, 'Glad you found it useful. More topics coming soon!', 'APPROVED', NOW(), NOW()),
-(12, 4, 5, NULL, 'Please add a section about mutual funds for beginners.', 'PENDING', NOW(), NOW()),
- 
-(13, 5, 6, NULL, 'Fantastic movie review! I was waiting for this.', 'APPROVED', NOW(), NOW()),
-(14, 5, 3, 13, 'The cinematography part was well explained.', 'APPROVED', NOW(), NOW()),
- 
-(15, 1, 4, NULL, 'The code snippet in section 3 is not working for me.', 'PENDING', NOW(), NOW()),
-(16, 1, 1, 15, 'Which error are you getting? I can help debug it.', 'APPROVED', NOW(), NOW()),
-(17, 1, 4, 16, 'It shows bean creation error. I will share logs soon.', 'PENDING', NOW(), NOW()),
- 
-(18, 3, 5, NULL, 'I love your food blogs! Please post more baked recipes.', 'APPROVED', NOW(), NOW()),
-(19, 2, 6, NULL, 'Is December a good time to visit Manali? Any suggestions?', 'APPROVED', NOW(), NOW()),
-(20, 5, 2, NULL, 'Nice review, but I think the ending could have been rated better.', 'REJECTED', NOW(), NOW());

@@ -1,26 +1,12 @@
-INSERT INTO categories (id, name, parent_id, description, created_at, updated_at) VALUES
-(1, 'Technology', NULL, 'Blogs covering gadgets, tech news, AI and innovations.', NOW(), NOW()),
-(2, 'Programming', 1, 'Coding tutorials, software development tips and best practices.', NOW(), NOW()),
-(3, 'Web Development', 2, 'Frontend, backend, full-stack development articles.', NOW(), NOW()),
-(4, 'Java & Spring', 3, 'Java guides, Spring Boot tutorials for developers.', NOW(), NOW()),
-(5, 'Mobile Development', 2, 'Android, iOS and mobile app development blogs.', NOW(), NOW()),
+INSERT INTO categories (name) VALUES
+('Technology'),
+('Programming'),
+('Backend Development'),
+('Frontend Development'),
+('Databases'),
+('DevOps'),
+('Cloud Computing'),
+('AI & ML'),
+('Lifestyle'),
+('Travel');
  
-(6, 'Lifestyle', NULL, 'Daily life, personal growth and lifestyle improvement blogs.', NOW(), NOW()),
-(7, 'Health & Wellness', 6, 'Mental health, fitness tips, diet routines.', NOW(), NOW()),
-(8, 'Travel', NULL, 'Travel guides, itineraries, culture and destination reviews.', NOW(), NOW()),
-(9, 'Food & Recipes', 6, 'Cooking tips, recipes, restaurant reviews.', NOW(), NOW()),
-(10, 'Fashion', 6, 'Trends, outfits, styling and fashion advice.', NOW(), NOW()),
- 
-(11, 'Business', NULL, 'Articles on business, startups, management and strategy.', NOW(), NOW()),
-(12, 'Finance', 11, 'Money management, investing and financial planning.', NOW(), NOW()),
-(13, 'Entrepreneurship', 11, 'Startup ideas, founder stories and business growth tips.', NOW(), NOW()),
- 
-(14, 'Education', NULL, 'Learning resources, study tips, academic blogs.', NOW(), NOW()),
-(15, 'Career Development', 14, 'Resume tips, interview guidance, workplace skills.', NOW(), NOW()),
- 
-(16, 'Entertainment', NULL, 'Movie reviews, TV shows, celebrity news.', NOW(), NOW()),
-(17, 'Gaming', 16, 'Game reviews, e-sports and gaming news.', NOW(), NOW()),
-(18, 'Music', 16, 'Song reviews, artist profiles, album breakdowns.', NOW(), NOW()),
- 
-(19, 'Sports', NULL, 'Sports events, match analysis, athlete profiles.', NOW(), NOW()),
-(20, 'Cricket', 19, 'Cricket updates, match previews and player statistics.', NOW(), NOW());
