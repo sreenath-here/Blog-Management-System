@@ -6,12 +6,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.project.dto.CommentDTO;
+import com.project.dto.GetCommentDTO;
 import com.project.model.Comment;
 import com.project.model.Post;
 import com.project.model.User;
 import com.project.repository.CommentRepository;
 import com.project.repository.PostRepository;
 import com.project.repository.UserRepository;
+
+import jakarta.transaction.Transactional;
 
 @Service
 public class CommentService {
@@ -40,12 +43,22 @@ public class CommentService {
 		return commentRepository.save(comm);
 	}
 
+	@Transactional
 	public List<Comment> getAllComment() {
 		return commentRepository.findAll();
 	}
 
-	public Comment getCommentById(Long id) {
-		return commentRepository.findById(id).orElse(null);
+	public GetCommentDTO getCommentById(Long id) {
+		GetCommentDTO dto = new GetCommentDTO();
+		Comment c = commentRepository.findById(id).orElse(null);
+		
+		dto.setContent(c.getContent());
+		
+		//userName
+		User u = userRepository.findById(c.getUser().getId()).orElse(null);
+		dto.setUsername(u.getUsername());
+		
+		return dto;
 	}
 
 	public Comment updateComment(Long id, CommentDTO comment) {

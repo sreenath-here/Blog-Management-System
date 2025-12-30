@@ -8,12 +8,16 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 
+//@com.fasterxml.jackson.annotation.JsonIdentityInfo(
+//		  generator = com.fasterxml.jackson.annotation.ObjectIdGenerators.PropertyGenerator.class,
+//		  property = "id"
+//		)
+@com.fasterxml.jackson.annotation.JsonIgnoreProperties({"password"})
 @Entity
 @Table(name = "users")
 public class User {
@@ -21,16 +25,21 @@ public class User {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	@Email
-	private String email;
-	@NotBlank
-	@Column(unique=true)
+
+	@Column(unique = true)
 	private String username;
-	
+
+	private String password;
+
+	// Owning side: FK users.details_id → user_details.id
+	@OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "details_id", unique = true)
+	private UserDetails details;
+
 	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
 	@com.fasterxml.jackson.annotation.JsonIgnore
 	private List<Post> posts;
-	
+
 	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
 	@com.fasterxml.jackson.annotation.JsonIgnore
 	private List<Comment> comments;
@@ -43,7 +52,6 @@ public class User {
 	public User(Long id, String email, String username, List<Post> posts, List<Comment> comments) {
 		super();
 		this.id = id;
-		this.email = email;
 		this.username = username;
 		this.posts = posts;
 		this.comments = comments;
@@ -55,14 +63,6 @@ public class User {
 
 	public void setId(Long id) {
 		this.id = id;
-	}
-
-	public String getEmail() {
-		return email;
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
 	}
 
 	public String getUsername() {
@@ -87,6 +87,22 @@ public class User {
 
 	public void setComments(List<Comment> comments) {
 		this.comments = comments;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public UserDetails getDetails() {
+		return details;
+	}
+
+	public void setDetails(UserDetails details) {
+		this.details = details;
 	}
 
 }

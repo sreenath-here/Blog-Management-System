@@ -1,7 +1,6 @@
 package com.project.model;
 
 import java.util.List;
-import java.util.Set;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -22,14 +21,14 @@ public class Tag {
 	private String name;
 
 	@ManyToMany(mappedBy = "tags")
+	@com.fasterxml.jackson.annotation.JsonIgnore
 	private List<Post> posts;
 
 	// Constructors
-
 	public Tag() {
 	}
 
-	//for creating new tag by user at the time of creating a new post
+	// for creating new tag by user at the time of creating a new post
 	public Tag(String name) {
 		this.name = name;
 	}

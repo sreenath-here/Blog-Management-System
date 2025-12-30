@@ -1,5 +1,7 @@
 package com.project.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -22,8 +24,10 @@ public class Comment {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+	
 	@NotBlank
 	private String content;
+	
 	@NotNull
 	@ManyToOne
 	@JoinColumn(name="post_id")
@@ -32,6 +36,7 @@ public class Comment {
 	@ManyToOne
 	@JoinColumn(name="user_id")
 	@NotNull
+	@JsonIgnoreProperties({"password", "details", "posts", "comments"})
 	private User user;
 	// Constructor
 	public Comment() {

@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,7 +21,8 @@ import com.project.service.CategoryService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/Category")
+@RequestMapping("/category")
+@CrossOrigin(origins = "http://localhost:3000")
 public class CategoryController {
 	@Autowired
 	public CategoryService categoryService;
@@ -38,7 +40,7 @@ public class CategoryController {
 		return ResponseEntity.status(200).body(categoryService.getCategoryById(id));
 	}
 	@PutMapping
-	public ResponseEntity<Category> updateCategory(@PathVariable Long id,@RequestBody CategoryDTO category){
+	public ResponseEntity<Category> updateCategory(@PathVariable Long id,@Valid @RequestBody CategoryDTO category){
 		return ResponseEntity.status(200).body(categoryService.updateCategory(id,category));
 	}
 	@DeleteMapping("/{id}")

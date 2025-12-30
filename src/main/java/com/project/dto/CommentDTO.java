@@ -1,20 +1,19 @@
 package com.project.dto;
 
-import com.project.model.Post;
-import com.project.model.User;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 public class CommentDTO {
 	
-	private Long id;
+	@NotBlank(message = "Comment cannot be empty")
 	private String content;
+	
+	@NotNull(message = "PostID should be valid")
 	private Long postId;
+	
+	@NotNull(message = "userId should be valid")
 	private Long userId;
-	public Long getId() {
-		return id;
-	}
-	public void setId(Long id) {
-		this.id = id;
-	}
+
 	public String getContent() {
 		return content;
 	}

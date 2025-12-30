@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,6 +22,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/posts")
+@CrossOrigin(origins = "http://localhost:3000")
 public class PostController {
 	
 	@Autowired
@@ -41,12 +43,18 @@ public class PostController {
 		return ResponseEntity.status(200).body(postService.getPostById(id));
 	}
 	
+	@GetMapping("/user/{userId}")
+	public ResponseEntity<List<Post>> getPostsByUserId(@PathVariable Long userId) {
+	    List<Post> posts = postService.getPostsByUserId(userId);
+	    return ResponseEntity.ok(posts);
+	}
+	
 	@PutMapping
-	public ResponseEntity<Post> UpdatePost(@PathVariable Long id,@RequestBody PostDTO post){
+	public ResponseEntity<Post> UpdatePost(@PathVariable Long id,@Valid @RequestBody PostDTO post){
 		return ResponseEntity.status(200).body(postService.UpdatePost(id, post));
 	}
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deletePost(Long id){
+	public ResponseEntity<Void> deletePost(@PathVariable Long id){
 		postService.deletePost(id);
 		return ResponseEntity.status(204).build();
 	}
